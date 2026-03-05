@@ -53,7 +53,7 @@ public unsafe class DragDropNode : ComponentNode<AtkComponentDragDrop, AtkUldCom
         AddEvent(AddonEventType.DragDropBegin, DragDropBeginHandler);
         AddEvent(AddonEventType.DragDropInsert, DragDropInsertHandler);
         AddEvent(AddonEventType.DragDropDiscard, DragDropDiscardHandler);
-        AddEvent(AddonEventType.DragDropCancel, DragDropCancelHandler);
+        AddEvent(AddonEventType.DragDropClick, DragDropCancelHandler);
         AddEvent(AddonEventType.DragDropRollOver, DragDropRollOverHandler);
         AddEvent(AddonEventType.DragDropRollOut, DragDropRollOutHandler);
     }

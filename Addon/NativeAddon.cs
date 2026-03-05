@@ -65,7 +65,7 @@ public abstract unsafe partial class NativeAddon {
 
         InternalAddon->NameString = GetInternalNameSafe();
 
-        InternalAddon->OpenSoundEffectId = (short)OpenWindowSoundEffectId;
+        InternalAddon->ShowSoundEffectId = (short)OpenWindowSoundEffectId;
 
         Log.Verbose($"[{InternalName}] Allocation Complete");
     }

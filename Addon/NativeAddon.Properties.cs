@@ -62,7 +62,7 @@ public abstract unsafe partial class NativeAddon {
     private void SetInitialState() {
         WindowNode.SetTitle(Title, Subtitle);
 
-        InternalAddon->OpenSoundEffectId = (short)OpenWindowSoundEffectId;
+        InternalAddon->ShowSoundEffectId = (short)OpenWindowSoundEffectId;
 
         InternalAddon->SetSize((ushort)Size.X, (ushort)Size.Y);
         WindowNode.Size = Size;
