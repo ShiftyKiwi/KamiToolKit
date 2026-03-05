@@ -51,10 +51,12 @@ internal unsafe class NodeEditOverlayNode : SimpleComponentNode {
         get;
         set {
             field = value;
-            rightEditNode.IsVisible = value;
-            bottomEditNode.IsVisible = value;
-            leftEditNode.IsVisible = value;
-            topEditNode.IsVisible = value;
+            // Keep resize interaction available via corner handles without drawing
+            // full-width/full-height guide lines across the screen.
+            rightEditNode.IsVisible = false;
+            bottomEditNode.IsVisible = false;
+            leftEditNode.IsVisible = false;
+            topEditNode.IsVisible = false;
             rightCornerEditNode.IsVisible = value;
             leftCornerEditNode.IsVisible = value;
         }
