@@ -227,7 +227,7 @@ public unsafe class DragDropNode : ComponentNode<AtkComponentDragDrop, AtkUldCom
     }
 
     // Show fancy tooltip for the currently stored data
-    public void ShowTooltip(AtkTooltipManager.AtkTooltipType type, ActionKind actionKind) {
+    public void ShowTooltip(AtkTooltipType type, DetailKind actionKind) {
         if (AtkStage.Instance()->DragDropManager.IsDragging) return;
 
         var addon = RaptureAtkUnitManager.Instance()->GetAddonByNode(InternalResNode);
@@ -239,7 +239,7 @@ public unsafe class DragDropNode : ComponentNode<AtkComponentDragDrop, AtkUldCom
         tooltipArgs.ActionArgs.Kind = (DetailKind)actionKind;
 
         AtkStage.Instance()->TooltipManager.ShowTooltip(
-            AtkTooltipManager.AtkTooltipType.Action,
+            type,
             addon->Id,
             InternalResNode,
             &tooltipArgs);

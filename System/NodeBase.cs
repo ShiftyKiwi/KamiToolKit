@@ -89,7 +89,7 @@ public abstract unsafe partial class NodeBase : IDisposable {
     public static explicit operator AtkResNode*(NodeBase node) => node.InternalResNode;
 }
 
-public abstract unsafe class NodeBase<T> : NodeBase where T : unmanaged, ICreatable {
+public abstract unsafe class NodeBase<T> : NodeBase where T : unmanaged, ICreatable<T> {
 
     protected NodeBase(NodeType nodeType) {
         Log.Verbose($"Creating new node {GetType()}");

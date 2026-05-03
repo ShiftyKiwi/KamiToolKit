@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Runtime.InteropServices;
+using FFXIVClientStructs.FFXIV.Client.System.String;
 using FFXIVClientStructs.FFXIV.Client.UI;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using KamiToolKit.Classes;
@@ -119,7 +120,10 @@ public abstract unsafe partial class NativeAddon {
                 AllocateAddon();
 
                 if (InternalAddon is not null) {
-                    AtkStage.Instance()->RaptureAtkUnitManager->InitializeAddon(InternalAddon, InternalName);
+                    using var addonName = new Utf8String(InternalName);
+                    var addon = InternalAddon;
+                    AtkStage.Instance()->RaptureAtkUnitManager->InitializeAddon(&addon, addonName.StringPtr, 0, null);
+                    InternalAddon = addon;
                     InternalAddon->Open((uint)depthLayer);
                     disposeHandle = GCHandle.Alloc(this);
                 }

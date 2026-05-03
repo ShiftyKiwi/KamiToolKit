@@ -11,7 +11,7 @@ public abstract unsafe class ComponentNode(NodeType nodeType) : NodeBase<AtkComp
     public abstract AtkComponentNode* InternalComponentNode { get; }
 }
 
-public abstract unsafe class ComponentNode<T, TU> : ComponentNode where T : unmanaged, ICreatable where TU : unmanaged {
+public abstract unsafe class ComponentNode<T, TU> : ComponentNode where T : unmanaged, ICreatable<T> where TU : unmanaged {
 
     public readonly CollisionNode CollisionNode;
 

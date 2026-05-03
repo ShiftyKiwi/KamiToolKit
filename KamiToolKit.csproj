@@ -1,7 +1,7 @@
-<Project Sdk="Dalamud.NET.Sdk/14.0.2">
+<Project Sdk="Dalamud.NET.Sdk/15.0.0">
     <PropertyGroup>
         <TargetFramework>net10.0-windows</TargetFramework>
-        <DalamudApiLevel>14</DalamudApiLevel>
+        <DalamudApiLevel>15</DalamudApiLevel>
         <Use_DalamudPackager>false</Use_DalamudPackager>
         <LangVersion>preview</LangVersion>
     </PropertyGroup>
